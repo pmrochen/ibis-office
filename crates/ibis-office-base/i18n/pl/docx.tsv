@@ -1110,7 +1110,7 @@ docx.infobar.viewing.title	Wyświetlanie
 docx.infobar.viewing.message	Ten dokument jest w trybie wyświetlania. Przełącz się na tryb edytowania, aby wprowadzić zmiany.
 docx.infobar.viewing.edit	Przełącz na edytowanie
 docx.interaction.locked-warning	Śledzenie zmian jest zablokowane. Nie można przełączyć na tryb edytowania.
-docx.find.format.toggle	Format
+docx.find.format.toggle	Formatuj
 docx.find.format.find-label	Znajdź format
 docx.find.format.replace-label	Zamień format
 docx.find.format.bold	Pogrubienie
