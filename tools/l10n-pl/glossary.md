@@ -27,9 +27,11 @@ know from office suites; the wording is our own.
   „Otwórz w programie Word”.
 - **Worksheet function names** stay in English (they are what the formula takes), with a Polish
   description: „SUM (Suma)”, „VLOOKUP (Wyszukaj pionowo)”.
-- **Access keys** (`access.*`): one ASCII letter that occurs in the Polish label, unique within its
-  menu level; Polish letters with diacritics are not allowed (use the base letter only if it occurs
-  as such in the label).
+- **Access keys** (`access.*`): the English letters, as in every other language of ibisOffice, so the
+  keys stay the same whatever the UI language. Where the letter is not in the Polish label, the menu
+  appends it as "(X)".
+- **Access-key markup** in labels (`&Usuń hasło`): put the `&` before an ASCII letter of the Polish
+  word.
 
 ## Terms
 
@@ -90,7 +92,7 @@ know from office suites; the wording is our own.
 | AutoCorrect | Autokorekta | |
 | AI assistant | asystent AI | |
 | infobar | pasek informacyjny | |
-| Quick Access Toolbar (customize) | Dostosuj pasek | the short name the app uses |
+| Quick Access Toolbar (customize) | Dostosuj pasek narzędzi | the short name the app uses |
 
 ## Default names created in documents
 

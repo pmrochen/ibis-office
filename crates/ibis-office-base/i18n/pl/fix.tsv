@@ -184,7 +184,7 @@ fix.help-panels.diagonal	Ukośnie
 fix.print.horizontal	Poziomo
 fix.help-panels.confidential	POUFNE
 fix.help-panels.do-not-copy	NIE KOPIOWAĆ
-fix.help-panels.asap	PILNE — JAK NAJSZYBCIEJ
+fix.help-panels.asap	PILNE
 fix.help-panels.draft	WERSJA ROBOCZA
 fix.help-panels.sample	PRZYKŁAD
 fix.help-panels.urgent	PILNE
@@ -443,7 +443,7 @@ fix.chart-template.apply-file	Zastosuj z pliku…
 fix.chart-template.select-chart-template	Wybierz szablon wykresu
 fix.chart-template.invalid-template-name	Nieprawidłowa nazwa szablonu.
 fix.chart-template.please-select-template-apply	Wybierz szablon do zastosowania.
-fix.chart-edit.surface-type	Typ wykresu powierzchniowego
+fix.chart-edit.surface-type	Typ powierzchni
 fix.chart-edit.3-d-surface	Powierzchniowy 3-W
 fix.chart-edit.3-d-wireframe	Szkieletowy 3-W
 fix.chart-edit.contour	Konturowy

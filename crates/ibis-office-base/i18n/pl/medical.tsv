@@ -121,7 +121,7 @@ medical.uke.summary.total	Suma
 medical.uke.summary.go-total	Suma punktów rekordu GO
 medical.dpc.sheet-detail	Szczegóły DPC
 medical.dpc.sheet-summary	Podsumowanie DPC
-medical.dpc.summary.patient-id	Identyfikator danych
+medical.dpc.summary.patient-id	ID danych
 medical.dpc.summary.facility-code	Kod placówki
 medical.dpc.summary.item-count	Wiersze szczegółów
 medical.dpc.summary.points	Suma punktów (punkty x liczba)
