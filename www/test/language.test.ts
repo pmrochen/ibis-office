@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) ibis inc.
 // Additional terms under AGPL-3.0 section 7(b): see NOTICE.
-// The language of the page (language.ts, K0129): the same language as the program's for the tags of language-tags.tsv (the file the program's test reads too), the 19 languages
+// The language of the page (language.ts, K0129): the same language as the program's for the tags of language-tags.tsv (the file the program's test reads too), the 20 languages
 // the list of crates/ibis-office-base/i18n/languages.tsv, a table fetched once and English's words where it could not be fetched.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,7 +30,7 @@ test('the languages of the browser agree with the program for every tag of the t
   }
 });
 
-test('the 19 languages are those of languages.tsv in its order', () => {
+test('the 20 languages are those of languages.tsv in its order', () => {
   const list = readTable('crates/ibis-office-base/i18n/languages.tsv')
     .split('\n')
     .filter((l) => l && !l.startsWith('#'))

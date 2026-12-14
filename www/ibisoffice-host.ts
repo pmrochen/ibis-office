@@ -16,8 +16,8 @@ export const IBISOFFICE_HOST_PROTOCOL = 1 as const;
 // ---------- Options (host -> ibisOffice) ----------
 
 export interface IbisOfficeOptions {
-  /** The display language: one of the 19 (the code of ibisOffice's languages) or 'auto' (the browser's, the default). A language the page does not hold is fetched (`i18n/<code>.tsv`). */
-  locale?: 'en' | 'ja' | 'id' | 'de' | 'es' | 'fr' | 'it' | 'nl' | 'pt' | 'ru' | 'vi' | 'tr' | 'he' | 'ar' | 'hi' | 'th' | 'zh-Hans' | 'zh-Hant' | 'ko' | 'auto';
+  /** The display language: one of the 20 (the code of ibisOffice's languages) or 'auto' (the browser's, the default). A language the page does not hold is fetched (`i18n/<code>.tsv`). */
+  locale?: 'en' | 'ja' | 'id' | 'de' | 'es' | 'fr' | 'it' | 'nl' | 'pl' | 'pt' | 'ru' | 'vi' | 'tr' | 'he' | 'ar' | 'hi' | 'th' | 'zh-Hans' | 'zh-Hant' | 'ko' | 'auto';
   /** The colour scheme. Default 'auto' (the OS's). */
   theme?: 'light' | 'dark' | 'auto';
   /** The menu bar, the toolbar, the close button and the like. */

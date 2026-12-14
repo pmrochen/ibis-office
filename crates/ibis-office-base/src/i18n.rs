@@ -18,7 +18,7 @@ use std::sync::atomic::{AtomicU8, Ordering};
 
 use gpui_kit::SharedString;
 
-/// The 19 languages of the UI, in the order of `i18n/languages.tsv` (the README's language line). K0129.
+/// The 20 languages of the UI, in the order of `i18n/languages.tsv` (the README's language line). K0129.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Language {
     English,
@@ -29,6 +29,7 @@ pub enum Language {
     French,
     Italian,
     Dutch,
+    Polish,
     Portuguese,
     Russian,
     Vietnamese,
@@ -44,7 +45,7 @@ pub enum Language {
 
 impl Language {
     /// Every language, in the order of `languages.tsv`.
-    pub const ALL: [Language; 19] = [
+    pub const ALL: [Language; 20] = [
         Language::English,
         Language::Japanese,
         Language::Indonesian,
@@ -53,6 +54,7 @@ impl Language {
         Language::French,
         Language::Italian,
         Language::Dutch,
+        Language::Polish,
         Language::Portuguese,
         Language::Russian,
         Language::Vietnamese,
@@ -78,6 +80,7 @@ impl Language {
             Language::French => 0x040C,
             Language::Italian => 0x0410,
             Language::Dutch => 0x0413,
+            Language::Polish => 0x0415,
             Language::Portuguese => 0x0416,
             Language::Russian => 0x0419,
             Language::Vietnamese => 0x042A,
@@ -103,6 +106,7 @@ impl Language {
             Language::French => "fr",
             Language::Italian => "it",
             Language::Dutch => "nl",
+            Language::Polish => "pl",
             Language::Portuguese => "pt",
             Language::Russian => "ru",
             Language::Vietnamese => "vi",
@@ -139,6 +143,7 @@ impl Language {
             "fr" => Language::French,
             "it" => Language::Italian,
             "nl" => Language::Dutch,
+            "pl" => Language::Polish,
             "pt" => Language::Portuguese,
             "ru" => Language::Russian,
             "vi" => Language::Vietnamese,
@@ -169,7 +174,7 @@ pub fn own_name(language: Language) -> &'static str {
     names.iter().find(|(code, _)| *code == language.code()).map_or("", |(_, name)| name)
 }
 
-/// The language a host page of the web version asks for (`IbisOfficeOptions.locale`): a code of the 19, or `auto` (the browser's languages); `None` for any other value (the setting is
+/// The language a host page of the web version asks for (`IbisOfficeOptions.locale`): a code of the 20, or `auto` (the browser's languages); `None` for any other value (the setting is
 /// left as it is).
 pub fn host_locale(value: &str) -> Option<LanguageSetting> {
     match value.trim() {
@@ -250,6 +255,7 @@ fn files_of(language: Language) -> [&'static str; 7] {
         Language::French => other_files!("fr"),
         Language::Italian => other_files!("it"),
         Language::Dutch => other_files!("nl"),
+        Language::Polish => other_files!("pl"),
         Language::Portuguese => other_files!("pt"),
         Language::Russian => other_files!("ru"),
         Language::Vietnamese => other_files!("vi"),
@@ -299,8 +305,8 @@ fn table_of(language: Language) -> &'static Table {
     }
 }
 
-static TABLES: [OnceLock<Table>; 19] = [const { OnceLock::new() }; 19];
-static PROVIDED: [OnceLock<Table>; 19] = [const { OnceLock::new() }; 19];
+static TABLES: [OnceLock<Table>; 20] = [const { OnceLock::new() }; 20];
+static PROVIDED: [OnceLock<Table>; 20] = [const { OnceLock::new() }; 20];
 
 fn provided_slot(language: Language) -> &'static OnceLock<Table> {
     &PROVIDED[Language::ALL.iter().position(|l| *l == language).unwrap_or(0)]
@@ -624,6 +630,15 @@ pub fn plural_category(language: Language, n: u64) -> &'static str {
             2 => "two",
             _ => "other",
         },
+        Language::Polish => {
+            if n == 1 {
+                "one"
+            } else if (2..=4).contains(&n10) && !(12..=14).contains(&n100) {
+                "few"
+            } else {
+                "many"
+            }
+        }
         Language::Russian => {
             if n10 == 1 && n100 != 11 {
                 "one"
@@ -649,7 +664,7 @@ pub fn plural_categories(language: Language) -> &'static [&'static str] {
     match language {
         Language::Japanese | Language::SimplifiedChinese | Language::TraditionalChinese | Language::Korean | Language::Vietnamese | Language::Thai | Language::Indonesian => &["other"],
         Language::Hebrew => &["one", "two", "other"],
-        Language::Russian => &["one", "few", "many"],
+        Language::Russian | Language::Polish => &["one", "few", "many"],
         Language::Arabic => &["zero", "one", "two", "few", "many", "other"],
         _ => &["one", "other"],
     }
@@ -698,12 +713,12 @@ pub fn has(key: &str) -> bool {
     ja_table().contains_key(key)
 }
 
-/// The system's language: the first of the user's preferred languages that is one of the 19, else English.
+/// The system's language: the first of the user's preferred languages that is one of the 20, else English.
 pub fn system_language() -> Language {
     language_of_preferences(&preferred_languages())
 }
 
-/// The first of `tags` (BCP 47 tags or POSIX locales, most preferred first) that names one of the 19 languages; English if none does.
+/// The first of `tags` (BCP 47 tags or POSIX locales, most preferred first) that names one of the 20 languages; English if none does.
 pub fn language_of_preferences<S: AsRef<str>>(tags: &[S]) -> Language {
     tags.iter().find_map(|tag| Language::from_tag(tag.as_ref())).unwrap_or(Language::English)
 }
@@ -932,7 +947,7 @@ mod tests {
     fn language_setting_round_trips_every_code_of_languages_tsv() {
         let list = include_str!("../i18n/languages.tsv");
         let codes: Vec<&str> = list.lines().filter(|l| !l.starts_with('#') && !l.is_empty()).filter_map(|l| l.split('\t').next()).collect();
-        assert_eq!(codes.len(), 19);
+        assert_eq!(codes.len(), 20);
         assert_eq!(Language::ALL.map(|l| l.code()).to_vec(), codes, "the languages and languages.tsv are the same list in the same order");
         for code in codes {
             let language = Language::from_code(code).unwrap_or_else(|| panic!("{code} is a language"));
@@ -948,7 +963,7 @@ mod tests {
         assert_eq!(LanguageSetting::parse(" de "), LanguageSetting::Fixed(Language::German));
     }
 
-    /// K0129 T2 (table 4-1 of the test design): the first of the preferred languages that is one of the 19, else English.
+    /// K0129 T2 (table 4-1 of the test design): the first of the preferred languages that is one of the 20, else English.
     #[test]
     fn system_language_from_the_preferred_list() {
         let of = |tags: &[&str]| language_of_preferences(tags);
@@ -957,7 +972,7 @@ mod tests {
             ("de-DE", Language::German), ("de-AT", Language::German), ("de-CH", Language::German),
             ("es-ES", Language::Spanish), ("es-MX", Language::Spanish), ("es-419", Language::Spanish),
             ("fr-FR", Language::French), ("fr-CA", Language::French), ("pt-BR", Language::Portuguese), ("pt-PT", Language::Portuguese),
-            ("it-IT", Language::Italian), ("nl-NL", Language::Dutch), ("nl-BE", Language::Dutch), ("ru-RU", Language::Russian), ("tr-TR", Language::Turkish),
+            ("it-IT", Language::Italian), ("nl-NL", Language::Dutch), ("nl-BE", Language::Dutch), ("pl-PL", Language::Polish), ("pl", Language::Polish), ("ru-RU", Language::Russian), ("tr-TR", Language::Turkish),
             ("vi-VN", Language::Vietnamese), ("ko-KR", Language::Korean), ("th-TH", Language::Thai), ("hi-IN", Language::Hindi), ("ar-SA", Language::Arabic), ("ar-EG", Language::Arabic),
             ("id-ID", Language::Indonesian), ("in", Language::Indonesian), ("he-IL", Language::Hebrew), ("iw", Language::Hebrew),
             ("zh-CN", Language::SimplifiedChinese), ("zh-SG", Language::SimplifiedChinese), ("zh-Hans", Language::SimplifiedChinese), ("zh-Hans-CN", Language::SimplifiedChinese),
@@ -967,7 +982,7 @@ mod tests {
         ] {
             assert_eq!(of(&[tag]), want, "{tag}");
         }
-        assert_eq!(of(&["sv-SE", "de-DE"]), Language::German, "the first of the list that is one of the 19");
+        assert_eq!(of(&["sv-SE", "de-DE"]), Language::German, "the first of the list that is one of the 20");
         assert_eq!(of(&["sv-SE"]), Language::English);
         assert_eq!(of(&["nb-NO"]), Language::English);
         assert_eq!(of(&[] as &[&str]), Language::English);
@@ -985,6 +1000,7 @@ mod tests {
         assert_eq!(from(&[("LANG", "zh_TW.UTF-8")]), Language::TraditionalChinese);
         assert_eq!(from(&[("LANG", "pt_BR.UTF-8@euro")]), Language::Portuguese);
         assert_eq!(from(&[("LANG", "zh_CN.UTF-8")]), Language::SimplifiedChinese);
+        assert_eq!(from(&[("LANG", "pl_PL.UTF-8")]), Language::Polish);
         // The order: LANGUAGE, LC_ALL, LC_MESSAGES, LANG.
         assert_eq!(from(&[("LANGUAGE", "fr:de"), ("LC_ALL", "ja_JP.UTF-8"), ("LANG", "ko_KR.UTF-8")]), Language::French);
         assert_eq!(from(&[("LANGUAGE", "sv:nl:de"), ("LANG", "ko_KR.UTF-8")]), Language::Dutch);
@@ -1024,9 +1040,9 @@ mod tests {
         }
     }
 
-    /// K0129 T11: the host's `locale` is a code of the 19 or `auto`; another value changes nothing. The names of the languages are the ones of `languages.tsv`.
+    /// K0129 T11: the host's `locale` is a code of the 20 or `auto`; another value changes nothing. The names of the languages are the ones of `languages.tsv`.
     #[test]
-    fn host_locale_takes_the_19_codes_and_auto() {
+    fn host_locale_takes_the_20_codes_and_auto() {
         use super::{host_locale, own_name};
         for language in Language::ALL {
             assert_eq!(host_locale(language.code()), Some(LanguageSetting::Fixed(language)));
@@ -1078,7 +1094,7 @@ mod tests {
             assert_eq!(language_of_preferences(&tags).code(), code.trim(), "{tags:?}");
             checked += 1;
         }
-        assert!(checked >= 60, "the table covers the 19 languages with several tags each ({checked})");
+        assert!(checked >= 60, "the table covers the 20 languages with several tags each ({checked})");
         for language in Language::ALL {
             assert!(table.lines().any(|l| l.ends_with(&format!("\t{}", language.code()))), "{} has a line", language.code());
         }
@@ -1095,6 +1111,7 @@ mod tests {
             (Language::French, "Image 3", "Graphique 3", "Série3", "Feuil3"),
             (Language::Spanish, "Imagen 3", "Gráfico 3", "Serie3", "Hoja3"),
             (Language::Russian, "Рисунок 3", "Диаграмма 3", "Ряд3", "Лист3"),
+            (Language::Polish, "Obraz 3", "Wykres 3", "Seria3", "Arkusz3"),
         ] {
             let names = super::doc_names_of(language);
             let made = |pattern: &str| pattern.replace("{n}", "3");

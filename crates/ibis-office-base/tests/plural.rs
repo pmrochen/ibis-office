@@ -17,6 +17,7 @@ fn the_cldr_categories_of_whole_numbers() {
         (Hindi, &[(0, "one"), (1, "one"), (2, "other")]),
         (Hebrew, &[(1, "one"), (2, "two"), (3, "other"), (20, "other")]),
         (Russian, &[(1, "one"), (2, "few"), (4, "few"), (5, "many"), (11, "many"), (12, "many"), (14, "many"), (21, "one"), (22, "few"), (25, "many"), (111, "many"), (101, "one")]),
+        (Polish, &[(0, "many"), (1, "one"), (2, "few"), (4, "few"), (5, "many"), (11, "many"), (12, "many"), (14, "many"), (21, "many"), (22, "few"), (25, "many"), (101, "many"), (102, "few"), (112, "many"), (122, "few")]),
         (Arabic, &[(0, "zero"), (1, "one"), (2, "two"), (3, "few"), (10, "few"), (11, "many"), (99, "many"), (100, "other"), (102, "other"), (103, "few"), (111, "many")]),
         (Japanese, &[(0, "other"), (1, "other"), (2, "other")]),
         (Korean, &[(1, "other")]),

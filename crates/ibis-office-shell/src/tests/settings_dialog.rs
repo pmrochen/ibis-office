@@ -1501,7 +1501,7 @@ fn k0137_entries_with_settings_open() {
     }
 }
 
-/// K0138 T25 (R12): the title row's AI button says "AIアシスタント" and no more (no "(sidebar open and close)"), in every one of the 19 languages: the words are the sidebar row's.
+/// K0138 T25 (R12): the title row's AI button says "AIアシスタント" and no more (no "(sidebar open and close)"), in every one of the 20 languages: the words are the sidebar row's.
 fn k0138_tooltip_is_the_name() {
     let root = crate::scenario::repo_root();
     let mut checked = 0;
@@ -1516,7 +1516,7 @@ fn k0138_tooltip_is_the_name() {
         }
         checked += 1;
     }
-    assert_eq!(checked, 19, "every language");
+    assert_eq!(checked, 20, "every language");
 }
 
 /// K0138 T20, T22 (R10, R11): the table of the connections in the settings has the name, the service and the status (no destination, no model), and a row has the delete button and no pencil; a click on the row edits.
@@ -2378,7 +2378,7 @@ fn k0139_no_destination_hint_send_only() {
         assert!(hint.contains("{keys}"), "{}: the keys come from the common shortcut words: {hint}", entry.path().display());
         checked += 1;
     }
-    assert_eq!(checked, 19);
+    assert_eq!(checked, 20);
     let ja = std::fs::read_to_string(root.join("crates/ibis-office-base/i18n/ja/shell.tsv")).unwrap();
     assert!(!ja.lines().filter(|l| l.starts_with("shell.ai.panel.send-key\t")).any(|l| l.contains("改行")), "no 'new line' in the Japanese hint");
     let en = std::fs::read_to_string(root.join("crates/ibis-office-base/i18n/en/shell.tsv")).unwrap();

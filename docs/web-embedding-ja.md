@@ -152,7 +152,7 @@ npx ibis-office-copy public/ibisoffice   # エディターを public/ibisoffice/
 
 | オプション | 型 | 既定値 | 意味 | 例 |
 |---|---|---|---|---|
-| `locale` | `'en'` \| `'ja'` \| `'id'` \| `'de'` \| `'es'` \| `'fr'` \| `'it'` \| `'nl'` \| `'pt'` \| `'ru'` \| `'vi'` \| `'tr'` \| `'he'` \| `'ar'` \| `'hi'` \| `'th'` \| `'zh-Hans'` \| `'zh-Hant'` \| `'ko'` \| `'auto'` | `'auto'`（ブラウザーの言語） | エディターの表示言語。ibisOffice の 19 の言語のどれか、または `'auto'`。ページにまだ無い言語は取りに行く（`i18n/<code>.tsv`）。 | `locale: 'ja'` |
+| `locale` | `'en'` \| `'ja'` \| `'id'` \| `'de'` \| `'es'` \| `'fr'` \| `'it'` \| `'nl'` \| `'pl'` \| `'pt'` \| `'ru'` \| `'vi'` \| `'tr'` \| `'he'` \| `'ar'` \| `'hi'` \| `'th'` \| `'zh-Hans'` \| `'zh-Hant'` \| `'ko'` \| `'auto'` | `'auto'`（ブラウザーの言語） | エディターの表示言語。ibisOffice の 20 の言語のどれか、または `'auto'`。ページにまだ無い言語は取りに行く（`i18n/<code>.tsv`）。 | `locale: 'ja'` |
 | `theme` | `'light'` \| `'dark'` \| `'auto'` | `'auto'`（OS の設定） | 配色。 | `theme: 'dark'` |
 | `ui.menuBar` | boolean | `true` | メニューバーを出す。 | `ui: { menuBar: false }` |
 | `ui.toolBar` | boolean | `true` | ツールバーを出す。 | `ui: { toolBar: false }` |

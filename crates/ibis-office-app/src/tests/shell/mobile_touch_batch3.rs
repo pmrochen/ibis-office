@@ -703,12 +703,12 @@ fn sidebar_caret() {
     assert!(after.y < before.y - px(0.5), "B3-15 sidebar: the panel's scroll moved to bring the caret in ({:?} -> {:?})", before.y, after.y);
 }
 
-/// B3-12-01/02 (the page's name is "ツールバーカスタマイズ" in ja and "Customize Toolbar" in en, and in all 19 languages a new short one, not the old name, shorter than it, at most 1.5 times the English name's letters) and -03
+/// B3-12-01/02 (the page's name is "ツールバーカスタマイズ" in ja and "Customize Toolbar" in en, and in all 20 languages a new short one, not the old name, shorter than it, at most 1.5 times the English name's letters) and -03
 /// (the old names are in no table of the UI's words).
 fn renamed() {
     let root = crate::shell::scenario::repo_root().join("crates/ibis-office-base/i18n");
     // (language, the old name of the page)
-    let old: [(&str, &str); 19] = [
+    let old: [(&str, &str); 20] = [
         ("ar", "شريط الوصول السريع"),
         ("de", "Symbolleiste für den Schnellzugriff"),
         ("en", "Quick Access Toolbar"),
@@ -721,6 +721,7 @@ fn renamed() {
         ("ja", "クイック アクセス ツール バー"),
         ("ko", "빠른 실행 도구 모음"),
         ("nl", "Snelle toegang werkbalk"),
+        ("pl", "Pasek narzędzi Szybki dostęp"),
         ("pt", "Barra de Ferramentas de Acesso Rápido"),
         ("ru", "Панель быстрого доступа"),
         ("th", "แถบเครื่องมือด่วน"),
@@ -745,7 +746,7 @@ fn renamed() {
             assert!(now.chars().count() * 2 <= english * 3, "B3-12-02 {lang} {key}: at most 1.5 times the English name's letters ({now:?} against {english})");
         }
     }
-    // B3-12-03: no table of the words of the UI has an old name left (the 19 languages' tables of every file).
+    // B3-12-03: no table of the words of the UI has an old name left (the 20 languages' tables of every file).
     let mut left = Vec::new();
     for (lang, was) in old {
         let spaced_free = was.replace(' ', "");

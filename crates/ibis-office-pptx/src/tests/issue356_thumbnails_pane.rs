@@ -152,7 +152,7 @@ fn tooltip_says_what_a_click_does() {
     assert!(!crate::shell::i18n::text("_shell.show-thumbnails-pane").is_empty());
 }
 
-const LANGUAGES: [&str; 19] = ["ar", "de", "en", "es", "fr", "he", "hi", "id", "it", "ja", "ko", "nl", "pt", "ru", "th", "tr", "vi", "zh-Hans", "zh-Hant"];
+const LANGUAGES: [&str; 20] = ["ar", "de", "en", "es", "fr", "he", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "vi", "zh-Hans", "zh-Hant"];
 
 fn tsv(lang: &str, file: &str) -> std::collections::HashMap<String, String> {
     let path = crate::shell::scenario::repo_root().join(format!("crates/ibis-office-base/i18n/{lang}/{file}"));

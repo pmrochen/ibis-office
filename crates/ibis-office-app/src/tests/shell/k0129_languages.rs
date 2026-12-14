@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) ibis inc.
 // Additional terms under AGPL-3.0 section 7(b): see NOTICE.
-//! K0129 (`tasks/doc/test-design/K0129-ui-languages.md`): the UI in 19 languages. T4 the list of languages of 設定, T5 a choice changes every window at once, T6 the choice is kept, T8 no
+//! K0129 (`tasks/doc/test-design/K0129-ui-languages.md`): the UI in 20 languages. T4 the list of languages of 設定, T5 a choice changes every window at once, T6 the choice is kept, T8 no
 //! Japanese in the other languages' screens, T10 a language does not change the region.
 use crate::shell::i18n::{self, Language, LanguageSetting};
 use crate::shell::scenario::{Scenario, drawn_texts, forget_drawn_texts};
@@ -42,17 +42,17 @@ pub(super) fn end_settings() {
     i18n::show(Language::Japanese);
 }
 
-/// T4: the list of 設定 > 一般 > 言語: the system's choice and the 19 languages by their own names (the same words in every UI language), the one chosen marked.
+/// T4: the list of 設定 > 一般 > 言語: the system's choice and the 20 languages by their own names (the same words in every UI language), the one chosen marked.
 fn t4_the_list() {
     let languages = include_str!("../../../../ibis-office-base/i18n/languages.tsv");
     let own: Vec<&str> = languages.lines().filter(|l| !l.starts_with('#') && !l.is_empty()).filter_map(|l| l.split_once('\t').map(|(_, name)| name)).collect();
-    assert_eq!(own.len(), 19);
+    assert_eq!(own.len(), 20);
     let dir = settings_folder("k0129-t4");
     let _ = dir;
     for ui in [Language::Japanese, Language::English, Language::Arabic, Language::German] {
         i18n::show(ui);
         let choices = crate::shell::settings_dialog::language_choices();
-        assert_eq!(choices.len(), 20, "the system's and the 19");
+        assert_eq!(choices.len(), 21, "the system's and the 20");
         assert_eq!(choices[0].0, LanguageSetting::System);
         assert_eq!(choices[0].1.to_string(), i18n::text("settings.language.system").to_string());
         let names: Vec<String> = choices[1..].iter().map(|(_, name)| name.to_string()).collect();

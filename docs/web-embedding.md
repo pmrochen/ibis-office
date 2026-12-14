@@ -152,7 +152,7 @@ The `options` of `attachIframe` (`IbisOfficeOptions`). An item left out takes it
 
 | Option | Type | Default | Meaning | Example |
 |---|---|---|---|---|
-| `locale` | `'en'` \| `'ja'` \| `'id'` \| `'de'` \| `'es'` \| `'fr'` \| `'it'` \| `'nl'` \| `'pt'` \| `'ru'` \| `'vi'` \| `'tr'` \| `'he'` \| `'ar'` \| `'hi'` \| `'th'` \| `'zh-Hans'` \| `'zh-Hant'` \| `'ko'` \| `'auto'` | `'auto'` (the browser's language) | The display language of the editor: one of the 19 languages of ibisOffice, or `'auto'`. A language the page does not hold yet is fetched (`i18n/<code>.tsv`). | `locale: 'en'` |
+| `locale` | `'en'` \| `'ja'` \| `'id'` \| `'de'` \| `'es'` \| `'fr'` \| `'it'` \| `'nl'` \| `'pl'` \| `'pt'` \| `'ru'` \| `'vi'` \| `'tr'` \| `'he'` \| `'ar'` \| `'hi'` \| `'th'` \| `'zh-Hans'` \| `'zh-Hant'` \| `'ko'` \| `'auto'` | `'auto'` (the browser's language) | The display language of the editor: one of the 20 languages of ibisOffice, or `'auto'`. A language the page does not hold yet is fetched (`i18n/<code>.tsv`). | `locale: 'en'` |
 | `theme` | `'light'` \| `'dark'` \| `'auto'` | `'auto'` (the OS's) | The colour scheme. | `theme: 'dark'` |
 | `ui.menuBar` | boolean | `true` | Show the menu bar. | `ui: { menuBar: false }` |
 | `ui.toolBar` | boolean | `true` | Show the toolbar. | `ui: { toolBar: false }` |

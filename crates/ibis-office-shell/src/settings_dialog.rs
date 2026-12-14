@@ -186,7 +186,7 @@ fn region_label(value: &str) -> SharedString {
     }
 }
 
-/// The choices of the language list: the system's, then the 19 languages by their own names (the order of `languages.tsv`), with the labels shown.
+/// The choices of the language list: the system's, then the 20 languages by their own names (the order of `languages.tsv`), with the labels shown.
 pub fn language_choices() -> Vec<(LanguageSetting, SharedString)> {
     std::iter::once(LanguageSetting::System).chain(Language::ALL.into_iter().map(LanguageSetting::Fixed)).map(|choice| (choice, choice_label(choice))).collect()
 }
